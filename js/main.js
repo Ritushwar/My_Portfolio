@@ -3,6 +3,11 @@
    ========================================================== */
 
 const $ = (sel, root = document) => root.querySelector(sel);
+/* Inline formatting for sheet text: **bold** and [text](https://link). Everything else is escaped. */
+const rich = (s) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* ---------- Blueprint-style SVG illustrations ---------- */
@@ -258,6 +263,15 @@ function mediaTag(src, alt) {
   return `<img src="${esc(resolveImg(src))}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 }
 
+/* Projects come from js/projects-data.js (generated from the Google Sheet). */
+const allProjects = typeof PROJECTS !== "undefined" && Array.isArray(PROJECTS) ? PROJECTS : [];
+
+/* A section is either { h, blocks: [{p}|{list}] } (from the sheet) or the older { h, p, list }. */
+const sectionBlocks = (s) => s.blocks || [
+  ...(s.p ? [{ p: s.p }] : []),
+  ...(s.list ? [{ list: s.list }] : []),
+];
+
 function media(project) {
   return project.image ? mediaTag(project.image, project.title) : art(project.art, project.title);
 }
@@ -333,7 +347,7 @@ function linkButtons(extraClass = "") {
 /* ---------- Home ---------- */
 function renderHome() {
   const main = $("main");
-  const cats = ["All", ...new Set(PROJECTS.map((p) => p.category))];
+  const cats = ["All", ...new Set(allProjects.map((p) => p.category))];
   const tickerItems = [...SKILLS_TICKER, ...SKILLS_TICKER].map((t) => `<span class="ticker-item">${esc(t)}</span>`).join("");
 
   main.innerHTML = `
@@ -359,7 +373,7 @@ function renderHome() {
         ${cats.map((c, i) => `<button class="filter ${i === 0 ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
       </div>
       <div class="project-grid">
-        ${PROJECTS.map((p) => `
+        ${allProjects.map((p) => `
           <a class="card reveal" href="project.html?id=${encodeURIComponent(p.id)}" data-cat="${esc(p.category)}">
             <div class="card-media">${media(p)}<span class="view">View project →</span></div>
             <div class="card-meta">
@@ -559,7 +573,7 @@ function renderAbout() {
     ? `<img src="${esc(resolveImg(PROFILE.portrait))}" alt="${esc(PROFILE.name)}" referrerpolicy="no-referrer">`
     : art("portrait", PROFILE.initials);
 
-  const leadership = PROJECTS.slice(0, 4).map((p) => ({
+  const leadership = allProjects.slice(0, 4).map((p) => ({
     title: p.title, role: p.role, date: p.year, desc: p.summary, id: p.id,
   }));
 
@@ -629,9 +643,10 @@ function renderAbout() {
 function renderProject() {
   const main = $("main");
   const id = new URLSearchParams(location.search).get("id");
-  const idx = Math.max(0, PROJECTS.findIndex((p) => p.id === id));
-  const p = PROJECTS[idx];
-  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  if (!allProjects.length) { main.innerHTML = `<div class="container"><p class="detail-head">No projects yet.</p></div>`; return; }
+  const idx = Math.max(0, allProjects.findIndex((p) => p.id === id));
+  const p = allProjects[idx];
+  const next = allProjects[(idx + 1) % allProjects.length];
   document.title = `${p.title} | ${PROFILE.name}`;
 
   main.innerHTML = `
@@ -655,17 +670,19 @@ function renderProject() {
       <div class="detail-hero reveal">${media(p)}</div>
 
       <div class="detail-body">
+        ${p.summary ? `
         <section class="reveal">
           <h3>Abstract</h3>
-          <p>${esc(p.summary)}</p>
-        </section>
-        ${p.sections.map((s) => `
+          <p>${rich(p.summary)}</p>
+        </section>` : ""}
+        ${(p.sections || []).map((s) => `
           <section class="reveal">
-            <h3>${esc(s.h)}</h3>
-            ${s.p ? `<p>${esc(s.p)}</p>` : ""}
-            ${s.list ? `<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : ""}
+            ${s.h ? `<h3>${esc(s.h)}</h3>` : ""}
+            ${sectionBlocks(s).map((b) => b.list
+              ? `<ul>${b.list.map((li) => `<li>${rich(li)}</li>`).join("")}</ul>`
+              : `<p>${rich(b.p)}</p>`).join("")}
           </section>`).join("")}
-        ${p.specs ? `
+        ${p.specs && p.specs.length ? `
           <section class="reveal">
             <h3>Specifications</h3>
             <table class="spec-table">${p.specs.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
