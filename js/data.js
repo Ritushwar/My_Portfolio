@@ -13,7 +13,7 @@ const PROFILE = {
   initials: "RN",
   title: "Electronics, Communication & Information Engineer",
   headline: "Engineer focusing on <em>robotic systems</em> and electronics design",
-  status: "Open to internships & research roles",
+  status: "Open to collab",
   intro: [
     "I'm an Electronics, Communication and Information Engineer who builds robots from the copper up: I design the circuits, lay out the boards, write the firmware and tune the control loops that make machines move.",
     "My work spans embedded systems, PCB design, sensor fusion and robot control with ROS 2, microcontrollers and Raspberry Pi.",
