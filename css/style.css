@@ -1,18 +1,24 @@
 /* ==========================================================
    Ritushwar Neupane — Portfolio
-   Theme: minimal white, single centred column, blue links
+   Theme: dark (default) and bright, single centred column, blue links
    ========================================================== */
 
 :root {
-  --bg: #ffffff;
-  --bg-soft: #fafafa;
-  --bg-card: #f5f5f5;
-  --line: #ededed;
-  --line-strong: #d4d4d4;
-  --text: #262626;
-  --muted: #7e7e87;
-  --accent: #0099ff;
-  --accent-soft: rgba(0, 153, 255, 0.08);
+  /* Dark theme (default) */
+  color-scheme: dark;
+  --bg: #0e0e10;
+  --bg-soft: #151518;
+  --bg-card: #1b1b1f;
+  --line: #26262b;
+  --line-strong: #3a3a42;
+  --text: #ececf1;
+  --body-text: #c6c6cf;
+  --muted: #8d8d98;
+  --accent: #3aa7ff;
+  --accent-soft: rgba(58, 167, 255, 0.12);
+  --nav-bg: rgba(14, 14, 16, 0.78);
+  --chip-bg: rgba(24, 24, 27, 0.9);
+  --shadow: rgba(0, 0, 0, 0.55);
 
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Fragment Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -20,6 +26,31 @@
   --max: 1000px;
   --radius: 12px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bright theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #fafafa;
+  --bg-card: #f5f5f5;
+  --line: #ededed;
+  --line-strong: #d4d4d4;
+  --text: #262626;
+  --body-text: #3a3a3a;
+  --muted: #7e7e87;
+  --accent: #0099ff;
+  --accent-soft: rgba(0, 153, 255, 0.08);
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --chip-bg: rgba(255, 255, 255, 0.92);
+  --shadow: rgba(38, 38, 38, 0.14);
+}
+
+/* Smooth colour change only while switching themes (not on page load) */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease !important;
 }
 
 *,
@@ -56,7 +87,7 @@ p { margin: 0; }
   display: flex;
   justify-content: center;
   padding: 16px;
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--nav-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
@@ -205,8 +236,8 @@ main {
   transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.25s var(--ease);
 }
 .btn:hover { border-color: var(--text); transform: translateY(-1px); text-decoration: none; }
-.btn.primary { background: var(--text); color: #fff; border-color: var(--text); }
-.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn svg { width: 14px; height: 14px; }
 
 /* ---------- Skills ticker ---------- */
@@ -266,7 +297,7 @@ main {
   transition: all 0.2s;
 }
 .filter:hover { color: var(--text); border-color: var(--line-strong); }
-.filter.active { background: var(--text); color: #fff; border-color: var(--text); }
+.filter.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
 .project-grid {
   display: grid;
@@ -308,7 +339,7 @@ main {
   font-size: 13px;
   padding: 6px 12px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--chip-bg);
   color: var(--text);
   opacity: 0;
   transform: translateY(6px);
@@ -482,7 +513,7 @@ a.row:hover { padding-left: 12px; padding-right: 12px; background: var(--bg-soft
 }
 .detail-body section { display: flex; flex-direction: column; gap: 14px; }
 .detail-body h3 { font-size: 24px; }
-.detail-body p, .detail-body li { font-size: 17px; color: #3a3a3a; }
+.detail-body p, .detail-body li { font-size: 17px; color: var(--body-text); }
 .detail-body ol, .detail-body ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
 
 .spec-table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -568,7 +599,7 @@ a.row:hover { padding-left: 12px; padding-right: 12px; background: var(--bg-soft
     top: 100%; left: 0; right: 0;
     flex-direction: column;
     gap: 0;
-    background: #fff;
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
     padding: 0 16px;
     max-height: 0;
@@ -856,8 +887,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border-radius: 50%;
   object-fit: cover;
   margin-bottom: 12px;
-  border: 4px solid #fff;
-  box-shadow: 0 0 0 1px var(--line-strong), 0 12px 32px rgba(38, 38, 38, 0.14);
+  border: 4px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 12px 32px var(--shadow);
   background: var(--bg-card);
 }
 .profile-name {
@@ -879,4 +910,67 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .avatar { width: 116px; height: 116px; margin-bottom: 8px; }
   .profile-name { font-size: 21px; }
   .profile-field { font-size: 11px; max-width: 280px; line-height: 1.5; }
+}
+
+/* ---------- Dark/bright theme switch ---------- */
+.nav-actions { display: flex; align-items: center; gap: 22px; }
+
+.theme-switch {
+  position: relative;
+  width: 58px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: var(--bg-card);
+  cursor: pointer;
+  flex: none;
+}
+.theme-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ts-track-icon {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  opacity: 0.7;
+}
+.ts-track-icon.sun { left: 8px; }
+.ts-track-icon.moon { right: 8px; }
+.ts-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: 0 2px 6px var(--shadow);
+  transition: transform 0.35s var(--ease), background-color 0.35s ease, color 0.35s ease;
+}
+.ts-knob svg { width: 13px; height: 13px; }
+/* dark: knob on the right showing the moon; bright: knob on the left showing the sun */
+:root:not([data-theme="light"]) .ts-knob { transform: translateX(28px); }
+.ts-knob .sun { display: none; }
+:root[data-theme="light"] .ts-knob .sun { display: block; }
+:root[data-theme="light"] .ts-knob .moon { display: none; }
+:root[data-theme="light"] .ts-knob { background: #f5b301; color: #fff; }
+:root:not([data-theme="light"]) .ts-knob { background: #e8e8f0; color: #1b1b1f; }
+
+/* Drawings were designed on light backgrounds: tone them down a little in dark mode */
+:root:not([data-theme="light"]) .card-media svg,
+:root:not([data-theme="light"]) .detail-hero svg,
+:root:not([data-theme="light"]) .portrait svg { filter: brightness(0.82) saturate(0.9); }
+
+@media (max-width: 809px) {
+  .nav-actions { gap: 12px; }
+  .theme-switch { width: 52px; height: 28px; }
+  .ts-knob { width: 20px; height: 20px; }
+  :root:not([data-theme="light"]) .ts-knob { transform: translateX(24px); }
+  .ts-track-icon.sun { left: 7px; }
+  .ts-track-icon.moon { right: 7px; }
 }
