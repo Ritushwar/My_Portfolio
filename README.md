@@ -1,6 +1,10 @@
 # Ritushwar Neupane — Portfolio
 
-Static site (HTML + CSS + JS, no build step). All content is in `js/data.js`.
+Static site (HTML + CSS + JS, no build step).
+
+- **Projects** are managed in a Google Sheet (see below).
+- **Gallery photos** are managed in a Google Drive folder (see below).
+- Everything else (profile, links, experience, skills) is in `js/data.js`.
 
 ## Run locally
 
@@ -13,6 +17,26 @@ python -m http.server 8000
 
 Upload the whole folder to any static host: GitHub Pages, Netlify, Vercel or Cloudflare Pages.
 `index.html` is the entry page.
+
+## Projects (Google Sheet)
+
+Projects live in the Google Sheet **Portfolio_projects**:
+<https://docs.google.com/spreadsheets/d/1N9djcSbpkhqqqlpt6HJEPWkl2RB6TJInNFyGGCZSpMw/edit>.
+The sheet is shared as *Anyone with the link: Viewer*. Keep it that way.
+
+- **One row = one project.** Projects show on the site in row order.
+- **Add a project:** fill in a new row. Title is required; everything else is optional.
+- **Hide a project:** untick **Show**. Delete the row to remove it for good.
+- **Photo:** paste a Google Drive share link to the photo (the photo must be shared as *Anyone with
+  the link*), or a file already in the site such as `images/robotic-arm-ros.mp4`. With no photo,
+  the drawing picked in **Drawing** is shown.
+- **Details:** start a section with `## Heading`, bullets with `- `, and write paragraphs as normal
+  text. Use `[text](https://...)` for links and `**text**` for bold.
+- **Specs:** one `Label: Value` per line.
+- The sheet's **How to use** tab explains every column.
+
+`tools/sync_projects.py` turns the sheet into `js/projects-data.js` and downloads Drive photos
+into `images/projects/`. If the sheet can't be read, nothing changes.
 
 ## Gallery photos (Google Drive)
 
@@ -29,7 +53,9 @@ shared as *Anyone with the link: Viewer*. Keep it that way.
 - For a custom caption, size or position, add `{ driveId: "...", caption: "...", size: "..." }`
   to `GALLERY` in `js/data.js`.
 
-### Syncing
+### Syncing (projects and gallery)
+
+Both syncs run together and need no API key.
 
 `tools/sync_drive_gallery.py` downloads the folder's photos (resized to at most 1600 px) into
 `images/gallery/drive/` and updates `js/drive-gallery.js`. It needs no API key and no Python
@@ -37,11 +63,11 @@ packages. If Drive can't be reached, it changes nothing.
 
 | Where the site runs | How the sync happens |
 |---|---|
-| Your computer | `python tools/sync_drive_gallery.py`, then refresh |
-| **GitHub Pages** | Automatic every 6 hours via `.github/workflows/sync-gallery.yml`. To sync now: repo → **Actions** → *Sync gallery from Google Drive* → **Run workflow** |
+| Your computer | `python tools/sync_projects.py` and `python tools/sync_drive_gallery.py`, then refresh |
+| **GitHub Pages** | Automatic every 6 hours via `.github/workflows/sync-content.yml`. To sync now: repo → **Actions** → *Sync content from Google Drive* → **Run workflow** |
 | **Netlify** | Automatic on every deploy (`netlify.toml`). To sync on a schedule, add a Build Hook and call it from a cron service |
-| **Vercel** | Set the *Build Command* to `python3 tools/sync_drive_gallery.py` |
-| Any other host | Run the script before uploading |
+| **Vercel** | Set the *Build Command* to `python3 tools/sync_projects.py; python3 tools/sync_drive_gallery.py; true` |
+| Any other host | Run both scripts before uploading |
 
 Photos are served from your own site, not from Drive, so they load fast and keep working even if
 Drive changes.
