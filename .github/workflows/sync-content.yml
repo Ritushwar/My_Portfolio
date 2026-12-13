@@ -1,6 +1,8 @@
-# Pulls new photos from the Google Drive folder "Portfolio_gallery" into the site.
-# Runs every 6 hours, and on demand from the repo's Actions tab → "Sync gallery from Google Drive" → Run workflow.
-name: Sync gallery from Google Drive
+# Pulls content from Google Drive into the site:
+#   • projects from the Google Sheet "Portfolio_projects"  (tools/sync_projects.py)
+#   • gallery photos from the Drive folder "Portfolio_gallery"  (tools/sync_drive_gallery.py)
+# Runs every 6 hours, and on demand: repo → Actions → "Sync content from Google Drive" → Run workflow.
+name: Sync content from Google Drive
 
 on:
   schedule:
@@ -21,19 +23,27 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download photos from Drive
+      # Each sync leaves the site unchanged if it fails, and the other one still runs.
+      - name: Sync projects from Google Sheet
+        id: projects
+        continue-on-error: true
+        run: python tools/sync_projects.py
+
+      - name: Sync gallery photos from Google Drive
+        id: gallery
+        continue-on-error: true
         run: python tools/sync_drive_gallery.py
 
       - name: Commit changes (if any)
         id: commit
         run: |
-          git config user.name "gallery-sync[bot]"
-          git config user.email "gallery-sync@users.noreply.github.com"
-          git add images/gallery/drive js/drive-gallery.js
+          git config user.name "content-sync[bot]"
+          git config user.email "content-sync@users.noreply.github.com"
+          git add -A js/projects-data.js images/projects js/drive-gallery.js images/gallery/drive
           if git diff --cached --quiet; then
-            echo "Gallery already up to date."
+            echo "Site content already up to date."
           else
-            git commit -m "Sync gallery photos from Google Drive"
+            git commit -m "Sync content from Google Drive"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -49,3 +59,9 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/pages/builds" \
             || echo "Pages rebuild request failed (is GitHub Pages enabled?)"
+
+      - name: Report sync problems
+        if: steps.projects.outcome == 'failure' || steps.gallery.outcome == 'failure'
+        run: |
+          echo "::warning::A sync step failed (projects: ${{ steps.projects.outcome }}, gallery: ${{ steps.gallery.outcome }}). The site kept its previous content. Check that the sheet and folder are shared as 'Anyone with the link'."
+          exit 1
