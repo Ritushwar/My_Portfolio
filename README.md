@@ -1,0 +1,63 @@
+# Ritushwar Neupane — Portfolio
+
+Static site (HTML + CSS + JS, no build step). All content is in `js/data.js`.
+
+## Run locally
+
+```bash
+python -m http.server 8000
+# open http://127.0.0.1:8000/
+```
+
+## Host it
+
+Upload the whole folder to any static host: GitHub Pages, Netlify, Vercel or Cloudflare Pages.
+`index.html` is the entry page.
+
+## Gallery photos (Google Drive)
+
+Gallery photos live in the Google Drive folder **Portfolio_gallery**
+(<https://drive.google.com/drive/folders/1881GpqpMkeXA9o5RTxXUI3d_kPIRBZn_>). The folder is
+shared as *Anyone with the link: Viewer*. Keep it that way.
+
+**To add a photo:** upload it to the folder, then sync (see below).
+- The **file name becomes the caption**: `robocon-finals-2026.jpg` becomes "Robocon finals 2026".
+  Camera names like `IMG_2026...` get no caption.
+- An optional **tile size** goes at the end of the name: `techfest-team__big.jpg`
+  (`big`, `wide` or `tall`). Without one, the size is chosen from the photo's shape.
+- New photos appear first. **To remove a photo**, delete it from the folder.
+- For a custom caption, size or position, add `{ driveId: "...", caption: "...", size: "..." }`
+  to `GALLERY` in `js/data.js`.
+
+### Syncing
+
+`tools/sync_drive_gallery.py` downloads the folder's photos (resized to at most 1600 px) into
+`images/gallery/drive/` and updates `js/drive-gallery.js`. It needs no API key and no Python
+packages. If Drive can't be reached, it changes nothing.
+
+| Where the site runs | How the sync happens |
+|---|---|
+| Your computer | `python tools/sync_drive_gallery.py`, then refresh |
+| **GitHub Pages** | Automatic every 6 hours via `.github/workflows/sync-gallery.yml`. To sync now: repo → **Actions** → *Sync gallery from Google Drive* → **Run workflow** |
+| **Netlify** | Automatic on every deploy (`netlify.toml`). To sync on a schedule, add a Build Hook and call it from a cron service |
+| **Vercel** | Set the *Build Command* to `python3 tools/sync_drive_gallery.py` |
+| Any other host | Run the script before uploading |
+
+Photos are served from your own site, not from Drive, so they load fast and keep working even if
+Drive changes.
+
+### Instant updates (optional, needs a Google API key)
+
+With an API key, new Drive photos appear the moment the page loads, with no sync step. Photos
+that are already synced still load from your own site.
+
+1. Go to <https://console.cloud.google.com/>, create a project, then **APIs & Services → Library →
+   enable "Google Drive API"**.
+2. **APIs & Services → Credentials → Create credentials → API key**.
+3. Restrict the key:
+   - **Application restrictions → Websites**: your site's address (e.g. `https://ritushwar.github.io/*`)
+     and `http://127.0.0.1:8000/*` for local testing.
+   - **API restrictions → Google Drive API**.
+4. Paste it into `apiKey` in `DRIVE_GALLERY` in `js/data.js`.
+
+A restricted key only reads public files from your own site's address, so it's safe in the page.
