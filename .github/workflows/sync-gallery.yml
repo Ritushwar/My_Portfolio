@@ -1,0 +1,36 @@
+# Pulls new photos from the Google Drive folder "Portfolio_gallery" into the site.
+# Runs every 6 hours, and on demand from the repo's Actions tab → "Sync gallery from Google Drive" → Run workflow.
+name: Sync gallery from Google Drive
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download photos from Drive
+        run: python tools/sync_drive_gallery.py
+
+      - name: Commit changes (if any)
+        run: |
+          git config user.name "gallery-sync[bot]"
+          git config user.email "gallery-sync@users.noreply.github.com"
+          git add images/gallery/drive js/drive-gallery.js
+          if git diff --cached --quiet; then
+            echo "Gallery already up to date."
+          else
+            git commit -m "Sync gallery photos from Google Drive"
+            git push
+          fi
