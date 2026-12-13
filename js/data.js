@@ -7,6 +7,9 @@
 
 const PROFILE = {
   name: "Ritushwar Neupane",
+  honorific: "Er.",                                  // shown before the name on the home page
+  field: "Electronics, Communication and Information Engineer",
+  avatar: "images/profile-avatar.jpg",               // round photo on the home page (square crop)
   initials: "RN",
   title: "Electronics, Communication & Information Engineer",
   headline: "Engineer focusing on <em>robotic systems</em> and electronics design",
@@ -21,7 +24,7 @@ const PROFILE = {
   github: "https://github.com/ritushwar",
   resume: "#",                                    // EDIT: link to your CV PDF
   location: "Nepal",
-  portrait: "",                                   // EDIT: e.g. "images/me.jpg"
+  portrait: "images/profile_picture.jpg",           // photo on the About page
   aboutText: [
     "I'm Ritushwar Neupane, an Electronics, Communication and Information Engineering student and maker. I like the point where hardware meets software: a sensor signal becomes data, data becomes a decision, and the decision drives a motor.",
     "I've designed motor-driver PCBs, built autonomous rovers on ROS 2, programmed robotic arms with inverse kinematics, and worked on RF and communication systems. I'm looking for roles in robotics, embedded systems and hardware design where I can ship real products.",
@@ -70,7 +73,6 @@ const GALLERY = [
   { src: "images/teen-patti.mp4", caption: "Live YOLOv8 card detection" },
   { src: "images/people-count.mp4", caption: "People counting with SORT tracking" },
   { driveId: "1Ne5f2PYulDaaLQAyaikLQez9iBLwm4mt", caption: "Student workshop session, GCRU project", size: "wide" },
-  { src: "images/arduino-circuit.png", caption: "Circuit prototyping in Tinkercad", size: "wide" },
 ];
 
 /* ----------------------------------------------------------
