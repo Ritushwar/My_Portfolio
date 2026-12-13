@@ -353,6 +353,11 @@ function renderHome() {
   main.innerHTML = `
     <div class="container">
       <section class="hero">
+        <div class="profile reveal">
+          ${PROFILE.avatar ? `<img class="avatar" src="${esc(resolveImg(PROFILE.avatar))}" alt="${esc(PROFILE.name)}" width="148" height="148" decoding="async" referrerpolicy="no-referrer">` : ""}
+          <p class="profile-name">${esc([PROFILE.honorific, PROFILE.name].filter(Boolean).join(" "))}</p>
+          ${PROFILE.field ? `<p class="profile-field">${esc(PROFILE.field)}</p>` : ""}
+        </div>
         <span class="eyebrow reveal"><span class="dot"></span>${esc(PROFILE.status)}</span>
         <h1 class="reveal">${PROFILE.headline}</h1>
         <div class="hero-text reveal">
