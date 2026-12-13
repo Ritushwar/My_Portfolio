@@ -290,6 +290,37 @@ function initVideos() {
   vids.forEach((v) => io.observe(v));
 }
 
+/* ---------- Dark / bright theme ---------- */
+const ICON_SUN = `<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>`;
+const ICON_MOON = `<path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.6 9.6 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/>`;
+
+const currentTheme = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+
+function applyTheme(theme, animate) {
+  const root = document.documentElement;
+  if (animate) {
+    root.classList.add("theme-switching");
+    setTimeout(() => root.classList.remove("theme-switching"), 400);
+  }
+  root.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#0e0e10");
+  document.querySelectorAll(".theme-switch").forEach((b) => {
+    b.setAttribute("aria-checked", String(theme === "dark"));
+    b.title = theme === "dark" ? "Switch to bright mode" : "Switch to dark mode";
+  });
+}
+
+function initThemeSwitch(btn) {
+  if (!btn) return;
+  applyTheme(currentTheme(), false);
+  btn.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    applyTheme(next, true);
+    try { localStorage.setItem("theme", next); } catch (e) { /* private mode: still switches */ }
+  });
+}
+
 /* ---------- Shared nav + footer ---------- */
 function renderChrome(active) {
   const nav = document.createElement("header");
@@ -297,7 +328,7 @@ function renderChrome(active) {
   nav.innerHTML = `
     <div class="nav-inner">
       <a class="nav-logo" href="index.html">${esc(PROFILE.name)}<span>.</span></a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-actions">
       <nav class="nav-links">
         <a class="nav-link ${active === "projects" ? "active" : ""}" href="index.html#projects">Projects</a>
         <a class="nav-link" href="index.html#gallery">Gallery</a>
@@ -305,8 +336,20 @@ function renderChrome(active) {
         <a class="nav-link" href="${esc(PROFILE.resume)}" target="_blank" rel="noopener">Resume</a>
         <a class="nav-link" href="mailto:${esc(PROFILE.email)}">Contact</a>
       </nav>
+      <button class="theme-switch" role="switch" aria-label="Dark mode">
+        <svg class="ts-track-icon sun" viewBox="0 0 24 24" aria-hidden="true">${ICON_SUN}</svg>
+        <svg class="ts-track-icon moon" viewBox="0 0 24 24" aria-hidden="true">${ICON_MOON}</svg>
+        <span class="ts-knob">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">${ICON_SUN}</svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">${ICON_MOON}</svg>
+        </span>
+      </button>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>`;
   document.body.prepend(nav);
+
+  initThemeSwitch($(".theme-switch", nav));
 
   const toggle = $(".nav-toggle", nav);
   toggle.addEventListener("click", () => {
