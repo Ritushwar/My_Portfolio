@@ -974,3 +974,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .ts-track-icon.sun { left: 7px; }
   .ts-track-icon.moon { right: 7px; }
 }
+
+/* "Co-Founder of Dhruva Tech" line under the name */
+.profile-role { font-size: 16px; color: var(--body-text); margin-bottom: 2px; }
+.profile-role a { color: var(--accent); font-weight: 500; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+.profile-role a:hover { border-bottom-color: currentColor; }
+@media (max-width: 809px) { .profile-role { font-size: 15px; } }
