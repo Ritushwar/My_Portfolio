@@ -25,7 +25,7 @@ const PROFILE = {
   github: "https://github.com/ritushwar",
   resume: "#",                                    // EDIT: link to your CV PDF
   location: "Nepal",
-  portrait: "images/profile_picture.jpg",           // photo on the About page
+  portrait: "images/profile_pics_black.jpg",           // photo on the About page
   aboutText: [
     "I'm Ritushwar Neupane, an Electronics, Communication and Information Engineering student and maker. I like the point where hardware meets software: a sensor signal becomes data, data becomes a decision, and the decision drives a motor.",
     "I've designed motor-driver PCBs, built autonomous rovers on ROS 2, programmed robotic arms with inverse kinematics, and worked on RF and communication systems. I'm looking for roles in robotics, embedded systems and hardware design where I can ship real products.",
@@ -63,8 +63,12 @@ const SKILLS_TICKER = [
       • { src, caption, size } adds any other image or .mp4 clip from the site folder.
 
    size: "big" (2×2), "wide" (2×1), "tall" (1×2); leave out for automatic.
+   hide: true keeps a Drive photo out of the gallery (used for the profile picture).
    ---------------------------------------------------------- */
 const GALLERY = [
+  { driveId: "1uSVJYHgHhQ2MJgj0XwfH5tpErMfoqGS1", caption: "Pitching Dhruva Tech at the U.S.–Nepal Startup Weekend Challenge, February 2026", size: "tall" },
+  { driveId: "1KZKrB5rUZx5Wd4O91AaLEJtNrKM5W7UW", caption: "Dhruva Tech founding team on the \u201cMeet the Startups\u201d screen", size: "tall" },
+  { driveId: "1oOh3FopUM63mx7CsSWX6gMD3W3g6Q2xg", caption: "At the U.S.–Nepal Startup Weekend Challenge", size: "tall" },
   { driveId: "1KLFnvEMfY9NC2AbP-opqlEkUv9Ohz6Pz", caption: "Team at the UNDP–KOICA GCRU green-jobs project (recycling & upcycling)", size: "big" },
   { driveId: "1K3fgcDD-HJMPmbSKyK61poiXvKC_z_6G", caption: "Hand-built ESP32 + LoRa nodes for the off-grid chat device", size: "tall" },
   { driveId: "1n_HgAh_N2ghHwLpu_qvvjctW2W5S9Ikx", caption: "LoRa chat in action: messages sent with no internet" },
@@ -74,6 +78,7 @@ const GALLERY = [
   { src: "images/teen-patti.mp4", caption: "Live YOLOv8 card detection" },
   { src: "images/people-count.mp4", caption: "People counting with SORT tracking" },
   { driveId: "1Ne5f2PYulDaaLQAyaikLQez9iBLwm4mt", caption: "Student workshop session, GCRU project", size: "wide" },
+  { driveId: "10QFjZlcsb6DnLPWTTzYpYpPittxBNX0A", hide: true },   // profile_pics_black.jpg is the profile photo, not a gallery photo
 ];
 
 /* ----------------------------------------------------------
