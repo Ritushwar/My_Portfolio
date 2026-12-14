@@ -7,7 +7,8 @@
 
 const PROFILE = {
   name: "Ritushwar Neupane",
-  honorific: "Er.",                                  // shown before the name on the home page
+  honorific: "",                                     // optional title before the name, e.g. "Er."
+  role: { text: "Co-Founder of", org: "Dhruva Tech", url: "https://www.facebook.com/share/1DtHJoEzNj/" },
   field: "Electronics, Communication and Information Engineer",
   avatar: "images/profile-avatar.jpg",               // round photo on the home page (square crop)
   initials: "RN",
