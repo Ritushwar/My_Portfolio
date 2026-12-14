@@ -116,10 +116,20 @@ def main():
         print("ERROR: the folder lists files but none could be downloaded. Nothing changed.")
         return 1
 
+    # Only delete photos this script downloaded on an earlier run (listed in the old
+    # js/drive-gallery.js). Files someone put in the folder by hand are never touched.
+    previous = set()
+    if os.path.exists(OUT_JS):
+        previous = set(re.findall(r'"src": "images/gallery/drive/([^"]+)"', open(OUT_JS, encoding="utf-8").read()))
     for f in os.listdir(OUT_DIR):
-        if f not in keep:
+        if f in keep:
+            continue
+        if f in previous:
             os.remove(os.path.join(OUT_DIR, f))
             print(f"  - removed {f} (no longer in the Drive folder)")
+        else:
+            print(f"  ! left {f} alone: it was added by hand, not by this script. "
+                  "Upload it to the Drive folder instead, or move it to images/gallery/ and list it in GALLERY.")
 
     payload = {
         "folderId": folder_id,
