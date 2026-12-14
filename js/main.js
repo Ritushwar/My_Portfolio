@@ -399,6 +399,9 @@ function renderHome() {
         <div class="profile reveal">
           ${PROFILE.avatar ? `<img class="avatar" src="${esc(resolveImg(PROFILE.avatar))}" alt="${esc(PROFILE.name)}" width="148" height="148" decoding="async" referrerpolicy="no-referrer">` : ""}
           <p class="profile-name">${esc([PROFILE.honorific, PROFILE.name].filter(Boolean).join(" "))}</p>
+          ${PROFILE.role ? `<p class="profile-role">${esc(PROFILE.role.text)} ${PROFILE.role.url
+            ? `<a href="${esc(PROFILE.role.url)}" target="_blank" rel="noopener">${esc(PROFILE.role.org)}</a>`
+            : esc(PROFILE.role.org)}</p>` : ""}
           ${PROFILE.field ? `<p class="profile-field">${esc(PROFILE.field)}</p>` : ""}
         </div>
         <span class="eyebrow reveal"><span class="dot"></span>${esc(PROFILE.status)}</span>
