@@ -13,10 +13,16 @@ python -m http.server 8000
 # open http://127.0.0.1:8000/
 ```
 
-## Host it
+## Hosting
 
-Upload the whole folder to any static host: GitHub Pages, Netlify, Vercel or Cloudflare Pages.
-`index.html` is the entry page.
+The site is live at **https://ritushwarneupane.com.np**, hosted free on GitHub Pages.
+
+- Every push to `main` redeploys it.
+- The `CNAME` file tells GitHub Pages to use the custom domain. Don't delete it.
+- The domain's DNS is on Cloudflare, with these records, all set to **DNS only** (grey cloud):
+  - four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  - a `CNAME` record from `www` to `ritushwar.github.io`
+- The site also runs on any other static host (Netlify, Vercel, Cloudflare Pages); `index.html` is the entry page.
 
 ## Projects (Google Sheet)
 
@@ -81,7 +87,7 @@ that are already synced still load from your own site.
    enable "Google Drive API"**.
 2. **APIs & Services → Credentials → Create credentials → API key**.
 3. Restrict the key:
-   - **Application restrictions → Websites**: your site's address (e.g. `https://ritushwar.github.io/*`)
+   - **Application restrictions → Websites**: your site's address: `https://ritushwarneupane.com.np/*` and `https://www.ritushwarneupane.com.np/*`
      and `http://127.0.0.1:8000/*` for local testing.
    - **API restrictions → Google Drive API**.
 4. Paste it into `apiKey` in `DRIVE_GALLERY` in `js/data.js`.
