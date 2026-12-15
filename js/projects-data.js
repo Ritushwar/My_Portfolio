@@ -136,7 +136,7 @@ const PROJECTS = [
         "AccelStepper, Python, ROS 2"
       ]
     ],
-    "image": "images/robotic-arm-ros.mp4",
+    "image": "images/stepper_motor_close.mp4",
     "repo": "https://github.com/ritushwar/robotic_arm"
   },
   {
