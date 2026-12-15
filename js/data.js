@@ -28,7 +28,7 @@ const PROFILE = {
   portrait: "images/profile_pics_black.jpg",           // photo on the About page
   aboutText: [
     "I'm Ritushwar Neupane, an Electronics, Communication and Information Engineering student and maker. I like the point where hardware meets software: a sensor signal becomes data, data becomes a decision, and the decision drives a motor.",
-    "I've designed motor-driver PCBs, built autonomous rovers on ROS 2, programmed robotic arms with inverse kinematics, and worked on RF and communication systems. I'm looking for roles in robotics, embedded systems and hardware design where I can ship real products.",
+    "I've designed motor-driver PCBs, built autonomous rovers on ROS 2, and programmed robotic arms with inverse kinematics. I'm looking for roles in robotics, embedded systems and hardware design where I can ship real products.",
   ],
 };
 
@@ -72,7 +72,7 @@ const GALLERY = [
   { driveId: "1KLFnvEMfY9NC2AbP-opqlEkUv9Ohz6Pz", caption: "Team at the UNDP–KOICA GCRU green-jobs project (recycling & upcycling)", size: "big" },
   { driveId: "1K3fgcDD-HJMPmbSKyK61poiXvKC_z_6G", caption: "Hand-built ESP32 + LoRa nodes for the off-grid chat device", size: "tall" },
   { driveId: "1n_HgAh_N2ghHwLpu_qvvjctW2W5S9Ikx", caption: "LoRa chat in action: messages sent with no internet" },
-  { src: "images/robotic-arm-ros.mp4", caption: "Robotic arm: ESP32 → ROS 2 → Arduino test" },
+  { src: "images/stepper_motor_close.mp4", caption: "Robotic arm joint test: stepper motor driving 3D-printed gears" },
   { src: "images/safetronics.jpg", caption: "SafeTronics team at IIT Bombay Techfest 2025", size: "big" },
   { src: "images/waste-segregation.jpg", caption: "Smart waste segregation demo", size: "tall" },
   { src: "images/teen-patti.mp4", caption: "Live YOLOv8 card detection" },
@@ -94,12 +94,10 @@ const DRIVE_GALLERY = {
 
 const EXPERIENCE = [  // EDIT all entries
   { org: "Robotics Club, Your College", role: "Hardware Lead", place: "Kathmandu, Nepal", date: "2024 – Present", desc: "Lead a team of 12 designing PCBs and drive systems for competition robots." },
-  { org: "Embedded Systems Company", role: "Electronics Engineering Intern", place: "Kathmandu, Nepal", date: "Summer 2025", desc: "Designed and tested sensor interface boards; wrote STM32 firmware drivers." },
-  { org: "Telecom / ISP Company", role: "Network & RF Intern", place: "Nepal", date: "Summer 2024", desc: "Assisted with RF site surveys, antenna alignment and fibre network testing." },
 ];
 
-const EDUCATION = [  // EDIT
-  { org: "Your University / Institute of Engineering", role: "B.E. in Electronics, Communication & Information Engineering", place: "Nepal", date: "2022 – 2026" },
+const EDUCATION = [
+  { org: "Tribhuvan University, Institute of Engineering, Pashchimanchal Campus", role: "B.E. in Electronics, Communication & Information Engineering", place: "Pokhara, Nepal", date: "2022 – 2026" },
 ];
 
 const SKILL_GROUPS = [
@@ -107,7 +105,6 @@ const SKILL_GROUPS = [
   { icon: "▤", title: "Electronics Design", items: ["KiCad", "Altium", "LTspice", "Power Electronics", "Signal Integrity", "Soldering & Rework"] },
   { icon: "◎", title: "Embedded Systems", items: ["C / C++", "STM32 HAL", "ESP-IDF", "FreeRTOS", "I²C · SPI · UART · CAN"] },
   { icon: "≋", title: "Communication", items: ["RF & Antennas", "SDR / GNU Radio", "LoRa", "DSP", "Networking"] },
-  { icon: "◇", title: "Digital & FPGA", items: ["Verilog", "Vivado", "FSM Design", "Logic Analysis"] },
   { icon: "△", title: "Tools", items: ["Python", "MATLAB / Simulink", "SolidWorks", "Git", "Linux", "Oscilloscope & DMM"] },
 ];
 
@@ -116,7 +113,3 @@ const CERTIFICATIONS = [  // EDIT: add your real certificates and links
   { title: "PCB Design with KiCad", issuer: "Online course", date: "2023", link: "#" },
 ];
 
-const AWARDS = [  // EDIT
-  { title: "Top 3, Inter-College Line Follower Competition", desc: "High-speed PID line-following robot.", date: "2024" },
-  { title: "Best Hardware Project, Departmental Exhibition", desc: "LoRa environmental monitoring network.", date: "2024" },
-];
