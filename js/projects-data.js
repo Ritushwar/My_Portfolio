@@ -3,6 +3,7 @@
 const PROJECTS = [
   {
     "id": "food-serving-robot",
+    "type": "project",
     "title": "Sophus: Autonomous Food-Serving Robot",
     "year": "2026",
     "category": "Robotics",
@@ -71,6 +72,7 @@ const PROJECTS = [
   },
   {
     "id": "robotic-arm",
+    "type": "project",
     "title": "Stepper-Driven Robotic Arm with Closed-Loop Joint Feedback",
     "year": "2025–26",
     "category": "Robotics",
@@ -139,6 +141,7 @@ const PROJECTS = [
   },
   {
     "id": "lora-p2p-protocol",
+    "type": "project",
     "title": "LoRa P2P Protocol & Packet Design with AES and CRC",
     "year": "2026",
     "category": "Communication",
@@ -207,6 +210,7 @@ const PROJECTS = [
   },
   {
     "id": "lora-chat",
+    "type": "project",
     "title": "Off-Grid LoRa Chat Device with BLE Phone App Link",
     "year": "2026",
     "category": "Communication",
@@ -275,6 +279,7 @@ const PROJECTS = [
   },
   {
     "id": "safetronics",
+    "type": "project",
     "title": "SafeTronics: Wearable Worker Safety Monitoring System",
     "year": "2025",
     "category": "Electronics",
@@ -343,6 +348,7 @@ const PROJECTS = [
   },
   {
     "id": "esp32-udp",
+    "type": "project",
     "title": "Low-Latency ESP32 UDP Link for Robot Velocity Commands",
     "year": "2026",
     "category": "Communication",
@@ -402,6 +408,7 @@ const PROJECTS = [
   },
   {
     "id": "waste-segregation",
+    "type": "project",
     "title": "Smart Waste Segregation System",
     "year": "2025",
     "category": "Electronics",
@@ -461,6 +468,7 @@ const PROJECTS = [
   },
   {
     "id": "vision-detection",
+    "type": "project",
     "title": "YOLOv8 Vision: PPE Detection, People & Vehicle Counting",
     "year": "2025",
     "category": "Vision",
@@ -527,6 +535,7 @@ const PROJECTS = [
   },
   {
     "id": "teen-patti",
+    "type": "project",
     "title": "Teen Patti Card Detection & Hand Classification with YOLOv8",
     "year": "2025",
     "category": "Vision",
@@ -590,5 +599,131 @@ const PROJECTS = [
     ],
     "image": "images/teen-patti.mp4",
     "repo": "https://github.com/ritushwar/teen_patti"
+  },
+  {
+    "id": "startup-weekend-2026",
+    "type": "event",
+    "title": "Dhruva Tech at the U.S.–Nepal Startup Weekend Challenge",
+    "year": "2026",
+    "category": "Startup",
+    "art": "pulse",
+    "tags": [
+      "Startup",
+      "IoT",
+      "Worker Safety",
+      "Pitching"
+    ],
+    "role": "Co-founder, pitched Dhruva Tech",
+    "status": "Completed",
+    "summary": "I pitched Dhruva Tech, our IoT startup building smart safety-helmet attachments, at the U.S.–Nepal Startup Weekend Challenge supported by the U.S. Embassy Nepal.",
+    "sections": [
+      {
+        "h": "About the event",
+        "blocks": [
+          {
+            "p": "The U.S.–Nepal Startup Weekend Challenge, supported by the U.S. Embassy Nepal with One to Watch and partners including AMCHAM Nepal, brought together early-stage startup teams to pitch their ventures."
+          }
+        ]
+      },
+      {
+        "h": "Dhruva Tech",
+        "blocks": [
+          {
+            "p": "Dhruva Tech is an IoT startup building modular smart-helmet attachments that turn existing safety helmets into intelligent worker-safety devices. The modules monitor vital signs, track location, detect falls and send SOS alerts. The aim is safety technology that is low-cost, durable and easy to retrofit for high-risk industries."
+          }
+        ]
+      },
+      {
+        "h": "My role",
+        "blocks": [
+          {
+            "list": [
+              "Co-founder of Dhruva Tech, one of a five-member founding team.",
+              "Presented our pitch on stage.",
+              "Dhruva Tech was featured in the event's \"Meet the Startups\" showcase."
+            ]
+          }
+        ]
+      }
+    ],
+    "specs": [
+      [
+        "Event",
+        "U.S.–Nepal Startup Weekend Challenge"
+      ],
+      [
+        "Date",
+        "February 2026"
+      ],
+      [
+        "Startup",
+        "Dhruva Tech"
+      ],
+      [
+        "Focus",
+        "IoT worker safety"
+      ]
+    ],
+    "image": "images/projects/1uSVJYHgHhQ2MJgj0XwfH5tpErMfoqGS1.jpg",
+    "date": "February 2026",
+    "venue": "U.S. Embassy Nepal and One to Watch"
+  },
+  {
+    "id": "techfest-2025",
+    "type": "event",
+    "title": "SafeTronics at IIT Bombay Techfest 2025",
+    "year": "2025",
+    "category": "Exhibition",
+    "art": "pulse",
+    "tags": [
+      "Exhibition",
+      "Wearables",
+      "IoT",
+      "Worker Safety"
+    ],
+    "role": "Team member, exhibited SafeTronics",
+    "status": "Completed",
+    "summary": "Our team exhibited SafeTronics, a wearable worker-safety system built around a sensor-equipped helmet, at Techfest 2025, IIT Bombay's annual science and technology festival.",
+    "sections": [
+      {
+        "h": "About the event",
+        "blocks": [
+          {
+            "p": "Techfest is IIT Bombay's annual science and technology festival. The 2025 edition ran from 22 to 24 December, and our team presented on 22 December."
+          }
+        ]
+      },
+      {
+        "h": "What we showed",
+        "blocks": [
+          {
+            "list": [
+              "The SafeTronics safety-helmet prototype with ESP32 sensors, demonstrated live.",
+              "Vital-sign monitoring, fall detection and SOS alerts on the real-time dashboard."
+            ]
+          },
+          {
+            "p": "Read more on the [SafeTronics project page](https://ritushwarneupane.com.np/project.html?id=safetronics)."
+          }
+        ]
+      }
+    ],
+    "specs": [
+      [
+        "Event",
+        "Techfest 2025, IIT Bombay"
+      ],
+      [
+        "Date",
+        "22 December 2025"
+      ],
+      [
+        "Project",
+        "SafeTronics"
+      ]
+    ],
+    "image": "images/safetronics.jpg",
+    "date": "22 December 2025",
+    "venue": "IIT Bombay, Mumbai"
   }
 ];
