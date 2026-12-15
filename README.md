@@ -36,7 +36,7 @@ The sheet is shared as *Anyone with the link: Viewer*. Keep it that way.
 - **Add a project or event:** fill in a new row. Title is required; everything else is optional.
 - **Hide a row:** untick **Show**. Delete the row to remove it for good.
 - **Photo:** paste a Google Drive share link to the photo (the photo must be shared as *Anyone with
-  the link*), or a file already in the site such as `images/robotic-arm-ros.mp4`. With no photo,
+  the link*), or a file already in the site such as `images/stepper_motor_close.mp4`. With no photo,
   the drawing picked in **Drawing** is shown.
 - **Details:** start a section with `## Heading`, bullets with `- `, and write paragraphs as normal
   text. Use `[text](https://...)` for links and `**text**` for bold.
