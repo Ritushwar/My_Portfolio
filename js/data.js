@@ -108,8 +108,13 @@ const SKILL_GROUPS = [
   { icon: "△", title: "Tools", items: ["Python", "MATLAB / Simulink", "SolidWorks", "Git", "Linux", "Oscilloscope & DMM"] },
 ];
 
-const CERTIFICATIONS = [  // EDIT: add your real certificates and links
-  { title: "Introduction to ROS 2", issuer: "Online course", date: "2024", link: "#" },
-  { title: "PCB Design with KiCad", issuer: "Online course", date: "2023", link: "#" },
+/* Licenses & Certifications (About page). The section is hidden while this list is empty.
+   Copy each entry from LinkedIn → Licenses & certifications:
+   { title: "Certificate name", issuer: "Issuing organisation", date: "Issued Mar 2025",
+     expires: "",                      // optional, e.g. "Expires Mar 2028"
+     credentialId: "ABC123",           // optional
+     link: "https://..." },            // the "Show credential" link (optional)
+*/
+const CERTIFICATIONS = [
 ];
 

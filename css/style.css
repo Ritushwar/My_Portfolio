@@ -939,3 +939,5 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .type-filters { justify-content: center; margin-bottom: 10px; }
   .cat-filters { margin-bottom: 28px; }
 }
+
+.cert-id { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 2px 0 4px; }

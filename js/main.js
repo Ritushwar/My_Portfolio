@@ -662,17 +662,19 @@ function renderAbout() {
       </section>
 
 
+      ${CERTIFICATIONS.length ? `
       <section class="block">
         <h2 class="reveal">Licenses &amp; Certifications</h2>
         <div class="cert-list">
           ${CERTIFICATIONS.map((c) => `
             <div class="cert reveal">
               <h3>${esc(c.title)}</h3>
-              <p>${esc(c.issuer)} · ${esc(c.date)}</p>
-              ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">Show Credential</a>` : ""}
+              <p>${esc([c.issuer, c.date, c.expires].filter(Boolean).join(" · "))}</p>
+              ${c.credentialId ? `<p class="cert-id">Credential ID ${esc(c.credentialId)}</p>` : ""}
+              ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">Show credential ↗</a>` : ""}
             </div>`).join("")}
         </div>
-      </section>
+      </section>` : ""}
 
 
       ${contactBlock()}
