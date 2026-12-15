@@ -2,7 +2,7 @@
 
 Static site (HTML + CSS + JS, no build step).
 
-- **Projects** are managed in a Google Sheet (see below).
+- **Highlights** (projects and events) are managed in a Google Sheet (see below).
 - **Gallery photos** are managed in a Google Drive folder (see below).
 - Everything else (profile, links, experience, skills) is in `js/data.js`.
 
@@ -24,15 +24,17 @@ The site is live at **https://ritushwarneupane.com.np**, hosted free on GitHub P
   - a `CNAME` record from `www` to `ritushwar.github.io`
 - The site also runs on any other static host (Netlify, Vercel, Cloudflare Pages); `index.html` is the entry page.
 
-## Projects (Google Sheet)
+## Highlights: projects and events (Google Sheet)
 
 Projects live in the Google Sheet **Portfolio_projects**:
 <https://docs.google.com/spreadsheets/d/1N9djcSbpkhqqqlpt6HJEPWkl2RB6TJInNFyGGCZSpMw/edit>.
 The sheet is shared as *Anyone with the link: Viewer*. Keep it that way.
 
-- **One row = one project.** Projects show on the site in row order.
-- **Add a project:** fill in a new row. Title is required; everything else is optional.
-- **Hide a project:** untick **Show**. Delete the row to remove it for good.
+- **One row = one project or event.** They show in the Highlights section in row order.
+- **Type:** `Project` or `Event`. Visitors can filter by All, Projects or Events; the category filter applies to projects.
+- **Events** also use **Date** and **Venue / Organiser**, and their pages show those instead of Year and Status.
+- **Add a project or event:** fill in a new row. Title is required; everything else is optional.
+- **Hide a row:** untick **Show**. Delete the row to remove it for good.
 - **Photo:** paste a Google Drive share link to the photo (the photo must be shared as *Anyone with
   the link*), or a file already in the site such as `images/robotic-arm-ros.mp4`. With no photo,
   the drawing picked in **Drawing** is shown.
