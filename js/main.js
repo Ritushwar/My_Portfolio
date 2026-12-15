@@ -299,7 +299,7 @@ function renderChrome(active) {
       <a class="nav-logo" href="index.html">${esc(PROFILE.name)}<span>.</span></a>
       <div class="nav-actions">
       <nav class="nav-links">
-        <a class="nav-link ${active === "projects" ? "active" : ""}" href="index.html#projects">Projects</a>
+        <a class="nav-link ${active === "highlights" ? "active" : ""}" href="index.html#highlights">Highlights</a>
         <a class="nav-link" href="index.html#gallery">Gallery</a>
         <a class="nav-link ${active === "about" ? "active" : ""}" href="about.html">About</a>
         <a class="nav-link" href="${esc(PROFILE.resume)}" target="_blank" rel="noopener">Resume</a>
@@ -349,7 +349,9 @@ function linkButtons(extraClass = "") {
 /* ---------- Home ---------- */
 function renderHome() {
   const main = $("main");
-  const cats = ["All", ...new Set(allProjects.map((p) => p.category))];
+  const isEvent = (p) => p.type === "event";
+  const cats = ["All", ...new Set(allProjects.filter((p) => !isEvent(p)).map((p) => p.category).filter(Boolean))];
+  const hasEvents = allProjects.some(isEvent);
   const tickerItems = [...SKILLS_TICKER, ...SKILLS_TICKER].map((t) => `<span class="ticker-item">${esc(t)}</span>`).join("");
 
   main.innerHTML = `
@@ -377,35 +379,74 @@ function renderHome() {
 
     ${galleryHTML()}
 
-    <div class="container section" id="projects">
-      <p class="grid-heading reveal">Click a project below to learn more!</p>
-      <div class="filters reveal">
-        ${cats.map((c, i) => `<button class="filter ${i === 0 ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
+    <section class="container section" id="highlights">
+      <span id="projects" class="anchor-alias" aria-hidden="true"></span>
+      <div class="section-head">
+        <span class="eyebrow reveal">Highlights</span>
+        <h2 class="reveal">Projects &amp; events</h2>
+        <p class="reveal">What I've built, and the stages I've taken it to. Click any card to learn more.</p>
+      </div>
+      ${hasEvents ? `
+      <div class="filters type-filters reveal" role="group" aria-label="Show">
+        ${["All", "Projects", "Events"].map((t, i) => `<button class="filter ${i === 0 ? "active" : ""}" data-type="${t.toLowerCase()}">${t}</button>`).join("")}
+      </div>` : ""}
+      <div class="filters cat-filters reveal" role="group" aria-label="Project category">
+        ${cats.map((c, i) => `<button class="filter small ${i === 0 ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
       </div>
       <div class="project-grid">
         ${allProjects.map((p) => `
-          <a class="card reveal" href="project.html?id=${encodeURIComponent(p.id)}" data-cat="${esc(p.category)}">
-            <div class="card-media">${media(p)}<span class="view">View project →</span></div>
+          <a class="card reveal" href="project.html?id=${encodeURIComponent(p.id)}" data-type="${isEvent(p) ? "events" : "projects"}" data-cat="${esc(p.category)}">
+            <div class="card-media">${media(p)}
+              <span class="type-badge ${isEvent(p) ? "event" : ""}">${isEvent(p) ? "Event" : "Project"}</span>
+              <span class="view">${isEvent(p) ? "View event" : "View project"} →</span>
+            </div>
             <div class="card-meta">
               <h2 class="card-title">${esc(p.title)}</h2>
-              <span class="card-year">${esc(p.year)}</span>
+              <span class="card-year">${esc(isEvent(p) ? p.date || p.year : p.year)}</span>
             </div>
+            ${isEvent(p) && (p.venue || p.role) ? `<p class="card-sub">${esc([p.role, p.venue].filter(Boolean).join(" · "))}</p>` : ""}
             <div class="card-tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
           </a>`).join("")}
       </div>
-    </div>
+    </section>
 
     <div class="container">${contactBlock()}</div>`;
 
-  main.querySelectorAll(".filter").forEach((btn) =>
+  // Two filters: type (All / Projects / Events) and, for projects, category.
+  let type = "all", cat = "All";
+  const catRow = $(".cat-filters", main);
+  const apply = () => {
+    catRow.hidden = type === "events" || cats.length <= 2;
+    main.querySelectorAll(".project-grid .card").forEach((card) => {
+      const t = card.dataset.type;
+      const typeOk = type === "all" || t === type;
+      const catOk = cat === "All" || (t === "projects" && card.dataset.cat === cat);
+      card.classList.toggle("hidden", !(typeOk && catOk));
+    });
+  };
+  main.querySelectorAll(".type-filters .filter").forEach((btn) =>
     btn.addEventListener("click", () => {
-      main.querySelectorAll(".filter").forEach((b) => b.classList.toggle("active", b === btn));
-      const cat = btn.dataset.cat;
-      main.querySelectorAll(".card").forEach((card) => {
-        card.classList.toggle("hidden", cat !== "All" && card.dataset.cat !== cat);
-      });
+      main.querySelectorAll(".type-filters .filter").forEach((b) => b.classList.toggle("active", b === btn));
+      type = btn.dataset.type;
+      if (type === "events") {            // categories are for projects only
+        cat = "All";
+        main.querySelectorAll(".cat-filters .filter").forEach((b) => b.classList.toggle("active", b.dataset.cat === "All"));
+      }
+      apply();
     })
   );
+  main.querySelectorAll(".cat-filters .filter").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      main.querySelectorAll(".cat-filters .filter").forEach((b) => b.classList.toggle("active", b === btn));
+      cat = btn.dataset.cat;
+      if (cat !== "All" && type === "all") {   // picking a category narrows to projects
+        type = "projects";
+        main.querySelectorAll(".type-filters .filter").forEach((b) => b.classList.toggle("active", b.dataset.type === "projects"));
+      }
+      apply();
+    })
+  );
+  apply();
 }
 
 /* ---------- Photo gallery + lightbox ---------- */
@@ -585,7 +626,7 @@ function renderAbout() {
     : art("portrait", PROFILE.initials);
 
   const leadership = allProjects.slice(0, 4).map((p) => ({
-    title: p.title, role: p.role, date: p.year, desc: p.summary, id: p.id,
+    title: p.title, role: p.role, date: p.type === "event" ? p.date || p.year : p.year, desc: p.summary, id: p.id,
   }));
 
   main.innerHTML = `
@@ -625,7 +666,7 @@ function renderAbout() {
       </section>
 
       <section class="block">
-        <h2 class="reveal">Leadership &amp; Projects</h2>
+        <h2 class="reveal">Highlights</h2>
         ${rowsHTML(leadership, (x) => `project.html?id=${encodeURIComponent(x.id)}`)}
       </section>
 
@@ -663,13 +704,20 @@ function renderProject() {
   main.innerHTML = `
     <div class="container">
       <section class="detail-head">
-        <a class="back reveal" href="index.html#projects">← All projects</a>
+        <a class="back reveal" href="index.html#highlights">← All highlights</a>
         <h1 class="reveal">${esc(p.title)}</h1>
         <div class="meta-grid reveal">
-          <div><div class="meta-label">Year</div><div class="meta-value">${esc(p.year)}</div></div>
-          <div><div class="meta-label">Category</div><div class="meta-value">${esc(p.category)}</div></div>
-          ${p.role ? `<div><div class="meta-label">Role</div><div class="meta-value">${esc(p.role)}</div></div>` : ""}
-          <div><div class="meta-label">Status</div><div class="meta-value">${esc(p.status || "Completed")}</div></div>
+          ${(p.type === "event" ? [
+            ["Event", p.category],
+            ["Date", p.date || p.year],
+            ["Venue / Organiser", p.venue],
+            ["Role", p.role],
+          ] : [
+            ["Year", p.year],
+            ["Category", p.category],
+            ["Role", p.role],
+            ["Status", p.status || "Completed"],
+          ]).filter(([, v]) => v).map(([k, v]) => `<div><div class="meta-label">${k}</div><div class="meta-value">${esc(v)}</div></div>`).join("")}
         </div>
         <div class="btn-row reveal" style="justify-content:flex-start">
           ${p.repo ? `<a class="btn primary" href="${esc(p.repo)}" target="_blank" rel="noopener">View on GitHub ${ICON_ARROW}</a>` : ""}
@@ -701,8 +749,8 @@ function renderProject() {
       </div>
 
       <div class="next-project">
-        <div><span class="meta-label">Next project</span><a href="project.html?id=${encodeURIComponent(next.id)}">${esc(next.title)} →</a></div>
-        <a class="btn" href="mailto:${esc(PROFILE.email)}">Ask me about this project</a>
+        <div><span class="meta-label">Next highlight</span><a href="project.html?id=${encodeURIComponent(next.id)}">${esc(next.title)} →</a></div>
+        <a class="btn" href="mailto:${esc(PROFILE.email)}">${p.type === "event" ? "Ask me about this event" : "Ask me about this project"}</a>
       </div>
     </div>`;
 }
@@ -725,7 +773,7 @@ function initReveal() {
 /* ---------- Boot ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const page = document.body.dataset.page;
-  renderChrome(page === "about" ? "about" : "projects");
+  renderChrome(page === "about" ? "about" : "highlights");
   if (page === "home") { renderHome(); initLightbox(); syncDriveGallery(); }
   if (page === "about") renderAbout();
   if (page === "project") renderProject();
