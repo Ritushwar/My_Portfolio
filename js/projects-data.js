@@ -638,7 +638,7 @@ const PROJECTS = [
         "blocks": [
           {
             "list": [
-              "Co-founder of Dhruva Tech, one of a five-member founding team.",
+              "Co-founder of Dhruva Tech, one of a four-member founding team.",
               "Presented our pitch on stage.",
               "Dhruva Tech was featured in the event's \"Meet the Startups\" showcase."
             ]
@@ -725,5 +725,57 @@ const PROJECTS = [
     "image": "images/safetronics.jpg",
     "date": "22 December 2025",
     "venue": "IIT Bombay, Mumbai"
+  },
+  {
+    "id": "pcb-fab-vector-3-0",
+    "type": "event",
+    "title": "PCB Design & Fabrication Training, Pre-event of VECTOR 3.0",
+    "year": "2025",
+    "category": "Exhibition",
+    "art": "pulse",
+    "tags": [
+      "PCB Design",
+      "KiCad",
+      "PCB Fabrication",
+      "VECTOR 3.0"
+    ],
+    "role": "Co-ordinator & Trainer",
+    "status": "Completed",
+    "summary": "We successfully conducted a 4-day PCB Design & Fabrication Training as a pre-event to VECTOR, the national-level event at IOE Pashchimanchal Campus.",
+    "sections": [
+      {
+        "h": "About the event",
+        "blocks": [
+          {
+            "p": "VECTOR 3.0 is a national-level event held at IOE Pashchimanchal Campus, Pokhara. As a pre-event, we successfully conducted a 4-day PCB Design & Fabrication Training."
+          }
+        ]
+      },
+      {
+        "h": "What we did",
+        "blocks": [
+          {
+            "p": "Worked as coordinators for VECTOR 3.0 with teammates Prashant Bhandari, Pramesh Aryal, Sanjog Sapkota, Siddhartha Gupta and Sarpharaj Dewan. Organized and ran the 4-day PCB Design & Fabrication Training, taking participants through both PCB design and hands-on fabrication."
+          }
+        ]
+      }
+    ],
+    "specs": [
+      [
+        "Event",
+        "VECTOR 3.0, IOE Pashchimanchal Campus"
+      ],
+      [
+        "Date",
+        "2 Feb 2025"
+      ],
+      [
+        "Focus",
+        "PCB Design & Fab"
+      ]
+    ],
+    "image": "images/projects/1mLU7RtbKi9QpowWjeCxTgSRRfYeBk-qs.jpg",
+    "date": "2 Feb 2025",
+    "venue": "IOE Pashchimanchal Campus, Lamachaur, Pokhara"
   }
 ];
