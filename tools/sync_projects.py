@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sync the "Portfolio_projects" Google Sheet into the website. No API key needed.
+Sync the "Portfolio_projects" Google Sheet (Highlights: projects and events) into the website. No API key needed.
 
   python tools/sync_projects.py
 
@@ -28,7 +28,7 @@ import sys
 import urllib.request
 
 SHEET_ID = "1N9djcSbpkhqqqlpt6HJEPWkl2RB6TJInNFyGGCZSpMw"
-SHEET_GID = "0"                       # the "Projects" tab
+SHEET_GID = "0"                       # the "Highlights" tab (projects and events)
 GITHUB_USER = "ritushwar"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,7 +41,9 @@ ART_BY_CATEGORY = {"robotics": "robot", "electronics": "circuit", "communication
 
 # column header (lower-case) -> field. Columns can be in any order; extra columns are ignored.
 COLUMNS = {
-    "show": "show", "id": "id", "title": "title", "year": "year", "category": "category",
+    "show": "show", "type": "type", "id": "id", "title": "title", "year": "year",
+    "date": "date", "venue / organiser": "venue", "venue / organizer": "venue", "venue": "venue",
+    "organiser": "venue", "organizer": "venue", "category": "category",
     "role": "role", "status": "status", "tags": "tags", "github repo": "repo",
     "photo or video": "image", "drawing": "art", "summary": "summary", "details": "details",
     "specs": "specs", "report link": "report",
@@ -183,8 +185,10 @@ def main():
         if repo and not repo.startswith(("http://", "https://")):
             repo = f"https://github.com/{GITHUB_USER}/{repo.strip('/')}"
 
+        kind = "event" if get("type").strip().lower().startswith("event") else "project"
         p = {
             "id": pid,
+            "type": kind,
             "title": title,
             "year": get("year"),
             "category": category,
@@ -203,6 +207,10 @@ def main():
             p["repo"] = repo
         if get("report"):
             p["report"] = get("report")
+        if get("date"):
+            p["date"] = get("date")
+        if get("venue"):
+            p["venue"] = get("venue")
         if not p["summary"]:
             warnings.append(f"{pid}: no Summary")
         projects.append(p)
