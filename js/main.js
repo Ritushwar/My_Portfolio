@@ -625,10 +625,6 @@ function renderAbout() {
     ? `<img src="${esc(resolveImg(PROFILE.portrait))}" alt="${esc(PROFILE.name)}" referrerpolicy="no-referrer">`
     : art("portrait", PROFILE.initials);
 
-  const leadership = allProjects.slice(0, 4).map((p) => ({
-    title: p.title, role: p.role, date: p.type === "event" ? p.date || p.year : p.year, desc: p.summary, id: p.id,
-  }));
-
   main.innerHTML = `
     <div class="container">
       <section class="page-head">
@@ -665,10 +661,6 @@ function renderAbout() {
         </div>
       </section>
 
-      <section class="block">
-        <h2 class="reveal">Highlights</h2>
-        ${rowsHTML(leadership, (x) => `project.html?id=${encodeURIComponent(x.id)}`)}
-      </section>
 
       <section class="block">
         <h2 class="reveal">Licenses &amp; Certifications</h2>
@@ -682,10 +674,6 @@ function renderAbout() {
         </div>
       </section>
 
-      <section class="block">
-        <h2 class="reveal">Honors &amp; Awards</h2>
-        ${rowsHTML(AWARDS)}
-      </section>
 
       ${contactBlock()}
     </div>`;
