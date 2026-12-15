@@ -904,3 +904,38 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .profile-role a { color: var(--accent); font-weight: 500; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
 .profile-role a:hover { border-bottom-color: currentColor; }
 @media (max-width: 809px) { .profile-role { font-size: 15px; } }
+
+/* ---------- Highlights: projects & events ---------- */
+#highlights { scroll-margin-top: 80px; }
+.anchor-alias { position: relative; top: -80px; display: block; height: 0; }
+#highlights .section-head { margin-bottom: 28px; }
+.filters[hidden] { display: none; }
+.type-filters { margin-bottom: 14px; }
+.type-filters .filter { padding: 8px 20px; font-size: 15px; }
+.cat-filters { margin-bottom: 40px; }
+.filter.small { font-size: 13px; padding: 5px 13px; }
+
+.type-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  color: #fff;
+  background: rgba(14, 14, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.type-badge.event { background: rgba(58, 167, 255, 0.85); border-color: transparent; }
+.card-sub { font-size: 14px; color: var(--muted); margin-top: -4px; }
+
+@media (max-width: 809px) {
+  .type-filters { justify-content: center; margin-bottom: 10px; }
+  .cat-filters { margin-bottom: 28px; }
+}
