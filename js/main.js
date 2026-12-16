@@ -290,6 +290,32 @@ function initVideos() {
   vids.forEach((v) => io.observe(v));
 }
 
+/* ---------- Per-page SEO tags (project and event pages) ---------- */
+const SITE_URL = "https://ritushwarneupane.com.np";
+function setMeta(attr, key, value) {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.append(el); }
+  el.setAttribute("content", value);
+}
+function setPageMeta(p) {
+  const url = `${SITE_URL}/project.html?id=${encodeURIComponent(p.id)}`;
+  const desc = (p.summary || "").slice(0, 300);
+  let img = p.image && !/^https?:/.test(p.image) ? p.image.replace(/\.(mp4|webm|mov)$/i, ".jpg") : "images/og-image.jpg";
+  img = `${SITE_URL}/${img}`;
+  let link = document.head.querySelector('link[rel="canonical"]');
+  if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.append(link); }
+  link.href = url;
+  setMeta("name", "description", desc);
+  setMeta("property", "og:title", document.title);
+  setMeta("property", "og:description", desc);
+  setMeta("property", "og:url", url);
+  setMeta("property", "og:image", img);
+  setMeta("name", "twitter:title", document.title);
+  setMeta("name", "twitter:description", desc);
+  setMeta("name", "twitter:image", img);
+  document.head.querySelectorAll('meta[property="og:image:width"], meta[property="og:image:height"]').forEach((m) => m.remove());
+}
+
 /* ---------- Shared nav + footer ---------- */
 function renderChrome(active) {
   const nav = document.createElement("header");
@@ -359,14 +385,14 @@ function renderHome() {
       <section class="hero">
         <div class="profile reveal">
           ${PROFILE.avatar ? `<img class="avatar" src="${esc(resolveImg(PROFILE.avatar))}" alt="${esc(PROFILE.name)}" width="148" height="148" decoding="async" referrerpolicy="no-referrer">` : ""}
-          <p class="profile-name">${esc([PROFILE.honorific, PROFILE.name].filter(Boolean).join(" "))}</p>
+          <h1 class="profile-name">${esc([PROFILE.honorific, PROFILE.name].filter(Boolean).join(" "))}</h1>
           ${PROFILE.role ? `<p class="profile-role">${esc(PROFILE.role.text)} ${PROFILE.role.url
             ? `<a href="${esc(PROFILE.role.url)}" target="_blank" rel="noopener">${esc(PROFILE.role.org)}</a>`
             : esc(PROFILE.role.org)}</p>` : ""}
           ${PROFILE.field ? `<p class="profile-field">${esc(PROFILE.field)}</p>` : ""}
         </div>
         <span class="eyebrow reveal"><span class="dot"></span>${esc(PROFILE.status)}</span>
-        <h1 class="reveal">${PROFILE.headline}</h1>
+        <h2 class="hero-title reveal">${PROFILE.headline}</h2>
         <div class="hero-text reveal">
           ${PROFILE.intro.map((p) => `<p>${esc(p)}</p>`).join("")}
           <p class="muted">${esc(PROFILE.heroNote)}</p>
@@ -690,6 +716,7 @@ function renderProject() {
   const p = allProjects[idx];
   const next = allProjects[(idx + 1) % allProjects.length];
   document.title = `${p.title} | ${PROFILE.name}`;
+  setPageMeta(p);
 
   main.innerHTML = `
     <div class="container">
