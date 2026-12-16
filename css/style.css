@@ -174,11 +174,11 @@ main {
   100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
-.hero h1 {
+.hero .hero-title {
   font-size: 56px;
   max-width: 900px;
 }
-.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .hero-title em { font-style: normal; color: var(--accent); }
 
 .hero-text {
   max-width: 716px;
@@ -548,7 +548,7 @@ a.row:hover { padding-left: 12px; padding-right: 12px; background: var(--bg-soft
 @media (max-width: 1199px) {
   main { padding-top: 96px; padding-left: 48px; padding-right: 48px; }
   .hero { gap: 24px; }
-  .hero h1, .page-head h1 { font-size: 48px; }
+  .hero .hero-title, .page-head h1 { font-size: 48px; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -556,7 +556,7 @@ a.row:hover { padding-left: 12px; padding-right: 12px; background: var(--bg-soft
 @media (max-width: 809px) {
   main { padding: 88px 16px 0; }
   .hero { padding-top: 24px; gap: 20px; }
-  .hero h1, .page-head h1 { font-size: 36px; }
+  .hero .hero-title, .page-head h1 { font-size: 36px; }
   .detail-head h1 { font-size: 32px; }
   .hero-text, .about-text { font-size: 16px; }
   .project-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -773,7 +773,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
   /* hero */
   .hero { gap: 18px; padding: 20px 0 40px; }
-  .hero h1 { font-size: 34px; letter-spacing: -0.8px; }
+  .hero .hero-title { font-size: 34px; letter-spacing: -0.8px; }
   .hero-text { gap: 12px; font-size: 16px; }
   .eyebrow { font-size: 11px; letter-spacing: 0.06em; }
 
@@ -843,7 +843,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Small phones (≤ 380px, e.g. iPhone SE / small Androids) */
 @media (max-width: 380px) {
-  .hero h1, .page-head h1 { font-size: 30px; }
+  .hero .hero-title, .page-head h1 { font-size: 30px; }
   .detail-head h1 { font-size: 28px; }
   .btn { padding: 8px 12px; font-size: 13.5px; }
   .gallery { grid-auto-rows: 130px; }
@@ -941,3 +941,14 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 .cert-id { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 2px 0 4px; }
+
+/* ---------- Search-engine fallback content (only seen without JavaScript) ---------- */
+.js .seo-fallback { display: none; }
+.seo-fallback { padding: 40px 0; display: flex; flex-direction: column; gap: 14px; }
+.seo-fallback h1 { font-size: 40px; }
+.seo-fallback h2 { font-size: 24px; margin-top: 16px; }
+.seo-fallback ul { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--body-text); }
+.seo-fallback nav { font-size: 15px; }
+
+/* Name is the page's main heading (h1); keep its compact look */
+.hero h1.profile-name { margin: 0; }
