@@ -755,7 +755,10 @@ const PROJECTS = [
         "h": "What we did",
         "blocks": [
           {
-            "p": "Worked as coordinators for VECTOR 3.0 with teammates Prashant Bhandari, Pramesh Aryal, Sanjog Sapkota, Siddhartha Gupta and Sarpharaj Dewan. Organized and ran the 4-day PCB Design & Fabrication Training, taking participants through both PCB design and hands-on fabrication."
+            "list": [
+              "Worked as coordinators for VECTOR 3.0 with teammates Prashant Bhandari, Pramesh Aryal, Sanjog Sapkota, Siddhartha Gupta and Sarpharaj Dewan.",
+              "Organized and ran the 4-day PCB Design & Fabrication Training, taking participants through both PCB design and hands-on fabrication."
+            ]
           }
         ]
       }
