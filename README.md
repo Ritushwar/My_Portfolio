@@ -24,6 +24,18 @@ The site is live at **https://ritushwarneupane.com.np**, hosted free on GitHub P
   - a `CNAME` record from `www` to `ritushwar.github.io`
 - The site also runs on any other static host (Netlify, Vercel, Cloudflare Pages); `index.html` is the entry page.
 
+## Search engines (SEO)
+
+- Every page has a title, description, social-preview tags (`images/og-image.jpg`) and favicons.
+- `index.html` and `about.html` carry structured data (schema.org `Person`) linking the site to
+  LinkedIn, GitHub, Dhruva Tech and Tribhuvan University IOE Pashchimanchal Campus.
+- `tools/build_seo.js` writes a plain-HTML copy of the content into each page, for search engines
+  and link previews, and regenerates `sitemap.xml`. It runs automatically after each content sync;
+  run `node tools/build_seo.js` by hand after editing `js/data.js`.
+- `robots.txt` points crawlers to the sitemap.
+- Google Search Console (https://search.google.com/search-console) is where the site is verified
+  and the sitemap is submitted.
+
 ## Highlights: projects and events (Google Sheet)
 
 Projects live in the Google Sheet **Portfolio_projects**:
