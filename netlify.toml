@@ -1,5 +1,5 @@
 # Netlify: pull projects (Google Sheet) and gallery photos (Drive folder) on every deploy,
 # then publish the folder as-is. A failed sync keeps the content already in the repo.
 [build]
-  command = "python3 tools/sync_projects.py; python3 tools/sync_drive_gallery.py; true"
+  command = "python3 tools/sync_projects.py; python3 tools/sync_drive_gallery.py; node tools/build_seo.js; true"
   publish = "."
