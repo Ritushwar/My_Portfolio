@@ -26,7 +26,7 @@ const PROFILE = {
   // Contact links (shown as cards in the Contact section — the NFC card points to /#contact).
   // Any link left as "" is hidden automatically.
   whatsapp: "9779840182936",                      // number with country code, digits only
-  facebook: "",                                   // EDIT: your personal Facebook profile URL
+  facebook: "https://www.facebook.com/share/151k4o8cGS9/",
   website: "https://ritushwarneupane.com.np",
   resume: "#",                                    // EDIT: link to your CV PDF
   location: "Nepal",
