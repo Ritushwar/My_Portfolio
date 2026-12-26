@@ -329,7 +329,7 @@ function renderChrome(active) {
         <a class="nav-link" href="index.html#gallery">Gallery</a>
         <a class="nav-link ${active === "about" ? "active" : ""}" href="about.html">About</a>
         <a class="nav-link" href="${esc(PROFILE.resume)}" target="_blank" rel="noopener">Resume</a>
-        <a class="nav-link" href="mailto:${esc(PROFILE.email)}">Contact</a>
+        <a class="nav-link" href="${active === "about" ? "#contact" : "index.html#contact"}">Contact</a>
       </nav>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
@@ -619,14 +619,78 @@ function initLightbox() {
   });
 }
 
+const CONTACT_ICONS = {
+  email: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`,
+  whatsapp: `<path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2a8.5 8.5 0 1 1 15.8-4.3z"/><path d="M9 8.5c.3 2.8 2.7 5.2 5.5 5.5l1-1.4-1.8-.9-.9.7a3.6 3.6 0 0 1-1.7-1.7l.7-.9-.9-1.8z"/>`,
+  linkedin: `<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5a3 3 0 0 1 6 0V17"/>`,
+  facebook: `<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M15.5 7.5H14a2.5 2.5 0 0 0-2.5 2.5v11M8.5 13h6"/>`,
+  website: `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>`,
+  github: `<path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.2c0 4.6 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/>`,
+  save: `<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/>`,
+};
+const contactIcon = (k) => `<span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CONTACT_ICONS[k]}</svg></span>`;
+const waDigits = () => String(PROFILE.whatsapp || "").replace(/\D/g, "");
+const prettyUrl = (u) => String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+function contactLinks() {
+  const wa = waDigits();
+  return [
+    PROFILE.email && { key: "email", label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    wa && { key: "whatsapp", label: "WhatsApp", value: `+${wa}`, href: `https://wa.me/${wa}` },
+    PROFILE.linkedin && { key: "linkedin", label: "LinkedIn", value: prettyUrl(PROFILE.linkedin), href: PROFILE.linkedin },
+    PROFILE.facebook && { key: "facebook", label: "Facebook", value: prettyUrl(PROFILE.facebook), href: PROFILE.facebook },
+    PROFILE.website && { key: "website", label: "Website", value: prettyUrl(PROFILE.website), href: PROFILE.website },
+    PROFILE.github && { key: "github", label: "GitHub", value: prettyUrl(PROFILE.github), href: PROFILE.github },
+  ].filter(Boolean);
+}
+
 function contactBlock() {
+  const links = contactLinks().map((l) => `
+        <a class="contact-link" href="${esc(l.href)}" ${l.key === "email" ? "" : `target="_blank" rel="noopener"`}>
+          ${contactIcon(l.key)}
+          <span class="contact-text"><span class="contact-label">${esc(l.label)}</span><span class="contact-value">${esc(l.value)}</span></span>
+          ${ICON_ARROW}
+        </a>`).join("");
   return `
     <section class="contact-block reveal" id="contact">
       <span class="eyebrow">Contact</span>
       <h2>Want to get in touch?</h2>
       <p>If you have any questions or want to collaborate on a robot, feel free to reach out!</p>
-      <a class="email" href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>
+      <div class="contact-links">${links}</div>
+      <button class="btn primary contact-save" type="button" onclick="downloadVCard()">${contactIcon("save")} Save contact</button>
     </section>`;
+}
+
+/* Builds a .vcf so phones can add Ritushwar straight to their contacts. */
+function downloadVCard() {
+  const v = (s) => String(s).replace(/([\\,;])/g, "\\$1");
+  const [first, ...rest] = PROFILE.name.split(" ");
+  const wa = waDigits();
+  const lines = [
+    "BEGIN:VCARD", "VERSION:3.0",
+    `N:${v(rest.join(" "))};${v(first)};;;`,
+    `FN:${v(PROFILE.name)}`,
+    PROFILE.role && `ORG:${v(PROFILE.role.org)}`,
+    `TITLE:${v(PROFILE.title)}`,
+    PROFILE.email && `EMAIL;TYPE=INTERNET:${PROFILE.email}`,
+    wa && `TEL;TYPE=CELL:+${wa}`,
+    PROFILE.website && `URL:${PROFILE.website}`,
+    PROFILE.linkedin && `X-SOCIALPROFILE;TYPE=linkedin:${PROFILE.linkedin}`,
+    PROFILE.facebook && `X-SOCIALPROFILE;TYPE=facebook:${PROFILE.facebook}`,
+    "END:VCARD",
+  ].filter(Boolean);
+  const url = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/vcard" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `${PROFILE.name.replace(/\s+/g, "-")}.vcf` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* Content is rendered by JS, so jump to #contact (the NFC card link) once it exists. */
+function scrollToHash() {
+  if (location.hash !== "#contact") return;
+  const go = () => { const el = document.getElementById("contact"); if (el) el.scrollIntoView({ behavior: "auto" }); };
+  go();
+  window.addEventListener("load", go, { once: true });   // again after images settle the layout
 }
 
 /* ---------- About ---------- */
@@ -796,4 +860,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "project") renderProject();
   initReveal();
   initVideos();
+  scrollToHash();
 });

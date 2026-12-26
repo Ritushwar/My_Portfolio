@@ -23,6 +23,11 @@ const PROFILE = {
   email: "ritushwarneupane111@gmail.com",
   linkedin: "https://www.linkedin.com/in/ritushwar-neupane",
   github: "https://github.com/ritushwar",
+  // Contact links (shown as cards in the Contact section — the NFC card points to /#contact).
+  // Any link left as "" is hidden automatically.
+  whatsapp: "9779840182936",                      // number with country code, digits only
+  facebook: "",                                   // EDIT: your personal Facebook profile URL
+  website: "https://ritushwarneupane.com.np",
   resume: "#",                                    // EDIT: link to your CV PDF
   location: "Nepal",
   portrait: "images/profile_pics_black.jpg",           // photo on the About page
