@@ -644,9 +644,38 @@ function contactLinks() {
   ].filter(Boolean);
 }
 
+/* On phones, open WhatsApp / LinkedIn / Facebook in their apps instead of the browser.
+   Android: intent:// links (Chrome falls back to the web page if the app isn't installed).
+   iPhone: whatsapp:// scheme with a timed web fallback; LinkedIn and Facebook use their
+   https links in the same tab, which iOS hands to the app (universal links).
+   Desktop: normal web links in a new tab. */
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const APP_PACKAGES = { linkedin: "com.linkedin.android", facebook: "com.facebook.katana" };
+
+function contactLinkAttrs(l) {
+  const fallback = encodeURIComponent(l.href);
+  if (IS_ANDROID && l.key === "whatsapp")
+    return `href="${esc(`intent://send?phone=${waDigits()}#Intent;scheme=whatsapp;S.browser_fallback_url=${fallback};end`)}"`;
+  if (IS_ANDROID && APP_PACKAGES[l.key])
+    return `href="${esc(`intent://${l.href.replace(/^https?:\/\//, "")}#Intent;scheme=https;package=${APP_PACKAGES[l.key]};S.browser_fallback_url=${fallback};end`)}"`;
+  if (IS_IOS && l.key === "whatsapp")
+    return `href="whatsapp://send?phone=${waDigits()}" data-fallback="${esc(l.href)}"`;
+  if ((IS_IOS || IS_ANDROID) && (l.key === "linkedin" || l.key === "facebook")) return `href="${esc(l.href)}"`;
+  return `href="${esc(l.href)}" ${l.key === "email" ? "" : `target="_blank" rel="noopener"`}`;
+}
+
+// iPhone: if the app scheme didn't open anything (app missing), go to the web link instead.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[data-fallback]");
+  if (!a) return;
+  const timer = setTimeout(() => { if (!document.hidden) location.href = a.dataset.fallback; }, 1500);
+  document.addEventListener("visibilitychange", () => clearTimeout(timer), { once: true });
+});
+
 function contactBlock() {
   const links = contactLinks().map((l) => `
-        <a class="contact-link" href="${esc(l.href)}" ${l.key === "email" ? "" : `target="_blank" rel="noopener"`}>
+        <a class="contact-link" ${contactLinkAttrs(l)}>
           ${contactIcon(l.key)}
           <span class="contact-text"><span class="contact-label">${esc(l.label)}</span><span class="contact-value">${esc(l.value)}</span></span>
           ${ICON_ARROW}
@@ -655,7 +684,7 @@ function contactBlock() {
     <section class="contact-block reveal" id="contact">
       <span class="eyebrow">Contact</span>
       <h2>Want to get in touch?</h2>
-      <p>If you have any questions or want to collaborate on a robot, feel free to reach out!</p>
+      <p>If you have any questions or would like to collaborate, feel free to reach out!</p>
       <div class="contact-links">${links}</div>
       <button class="btn primary contact-save" type="button" onclick="downloadVCard()">${contactIcon("save")} Save contact</button>
     </section>`;
